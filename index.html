@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Partida Dobrada Contabilidade | Contabilidade em português claro</title>
+<meta name="description" content="Contabilidade para loja, café, clínica e prestador de serviço que quer entender a guia antes de pagar. Para cada dúvida, uma resposta.">
+<meta name="theme-color" content="#0F5B43">
+<link rel="canonical" href="https://agencia-nex.github.io/partida-dobrada/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Partida Dobrada: contabilidade em português claro">
+<meta property="og:description" content="Para cada débito, um crédito. Para cada dúvida, uma resposta.">
+<meta property="og:url" content="https://agencia-nex.github.io/partida-dobrada/">
+<meta property="og:image" content="https://agencia-nex.github.io/partida-dobrada/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230F5B43' d='M3 3l13 4v22L3 25z'/%3E%3Cpath fill='%23F4B9C6' d='M29 3L16 7v22l13-4z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--papel:#F3F0E4;--verde:#0F5B43;--verde2:#0A4130;--verm:#D6402B;--verm2:#B02F1C;--preto:#161613;--rosa:#F4B9C6;
+--g:clamp(20px,4vw,64px);--hd:64px;--mola:cubic-bezier(.2,.8,.2,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hd);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--preto);font:400 18px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-80px;z-index:99;background:var(--preto);color:#fff;padding:12px 18px}.skip:focus{top:12px}
+section{padding:clamp(72px,7.4vw,108px) var(--g);position:relative}
+.in{max-width:1312px;margin:auto}
+
+/* título em duas vozes */
+.t{font-weight:400;line-height:.92}
+.t b{display:block;font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.035em;font-size:clamp(34px,5.3vw,80px);line-height:.95;text-wrap:balance}
+.t i{display:block;font-family:"Instrument Serif",Georgia,serif;font-style:italic;letter-spacing:-.025em;font-size:clamp(46px,7.2vw,108px);line-height:.95;margin-top:.03em}
+.lead{font-size:clamp(17px,1.5vw,21px);line-height:1.45;max-width:34em}
+
+/* botão com aba que dobra */
+.bt{display:inline-flex;align-items:stretch;min-height:58px;text-decoration:none;font-weight:700;font-size:17px;line-height:1.15;perspective:500px;color:var(--b-c,#fff);position:relative}
+.bt>span:first-child{display:flex;align-items:center;padding:10px 24px;background:var(--b,var(--preto))}
+.bt .aba{flex:none;width:58px;display:grid;place-items:center;background:var(--a,var(--rosa));color:var(--preto);transform-origin:0 50%;transition:transform .45s var(--mola)}
+.bt svg{width:25px;height:25px}
+.bt:focus-visible{outline-color:var(--foco,var(--preto))}
+@media(hover:hover){.bt:hover .aba{transform:rotateY(-38deg)}}
+.bt:active .aba{transform:rotateY(-62deg)}
+
+/* selo e cabeçalho */
+#concept{background:var(--preto);color:#fff;font-size:13px;display:flex;justify-content:center;align-items:center;height:34px;position:relative;z-index:31}
+#concept[hidden]{display:none}
+#concept button{position:absolute;right:calc(var(--g) - 14px);top:-5px;width:44px;height:44px;background:none;border:0;font-size:20px;line-height:1}
+#concept button:focus-visible{outline-offset:-8px}
+header{position:sticky;top:0;z-index:30;height:var(--hd);background:var(--papel);display:flex;align-items:center;justify-content:space-between;padding:0 var(--g)}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-size:20px;line-height:1;white-space:nowrap}
+.logo svg{width:28px;height:30px}
+.logo b{font-weight:900;font-stretch:125%;letter-spacing:-.04em}.logo i{font:italic 400 1.4em/1 "Instrument Serif",serif;margin-left:.14em;letter-spacing:-.02em}
+nav{display:flex;align-items:center;gap:30px;font-size:16px;font-weight:600}
+nav a:not(.hc){text-decoration:none;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 2px no-repeat;transition:background-size .3s}
+nav a:not(.hc):hover{background-size:100% 2px}
+.hc{background:var(--verde);color:#fff;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;position:relative}
+.hc:hover{background:var(--preto)}.hc:focus-visible{outline-color:var(--preto)}
+.mb{display:none}
+
+/* herói */
+#inicio{padding:0;background:var(--verde2);perspective:1500px;overflow:clip}
+.h-a{background:var(--verde);color:var(--papel);padding:clamp(28px,5.4vh,64px) var(--g) clamp(10px,1.6vh,18px);transform-origin:50% 100%;transform:rotateX(calc(var(--s,0)*42deg))}
+.h-b{background:var(--papel);padding:0 var(--g) clamp(40px,6vh,72px);transform-origin:50% 0;position:relative}
+.h-b::after{content:"";position:absolute;inset:0;background:linear-gradient(#0003,#0000 90px);pointer-events:none;opacity:.35}
+.h-a b{display:block;font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.8;font-size:8.95vw;white-space:nowrap;margin-left:-.045em;padding-top:.1em}
+.h-a .q{display:none}
+.h-g{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,27vw,372px);gap:clamp(32px,5vw,90px)}
+.h-g>div:first-child{padding-top:clamp(18px,3.4vh,40px)}
+.h-b .ti{display:block;font:italic 400 min(11.8vw,18.4vh)/.84 "Instrument Serif",serif;letter-spacing:-.035em;margin-left:-.02em}
+.h-b .lead{margin:clamp(20px,3.6vh,36px) 0 clamp(18px,3.2vh,32px);max-width:27em}
+
+@media(min-width:861px){#inicio{display:flex;flex-direction:column;min-height:min(calc(100svh - 98px),1000px)}.h-b{flex:1}.h-g .rec li{padding-block:clamp(6px,1.15vh,12px)}}
+
+/* recibo */
+.sai{overflow:hidden;filter:drop-shadow(0 5px 8px #16161333);position:relative;z-index:1}
+.rec{background:#fff;padding:24px 22px 34px;font-stretch:88%;font-size:16px;line-height:1.3;
+-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/14px 100%}
+.rec .cab{font-weight:800;font-stretch:110%;font-size:17px;padding-bottom:12px;border-bottom:2px dashed var(--preto)}
+.rec li,.rec .ln{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid #1616131f}
+.rec li span:last-child{text-align:right;font-weight:700}
+.tot{padding-top:14px;border-top:2px dashed var(--preto);margin-top:-1px;font-weight:800;font-stretch:110%;font-size:18px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;white-space:nowrap}
+.tot em{font:italic 400 38px/1 "Instrument Serif",serif;color:var(--verm2);letter-spacing:-.02em}
+@media(prefers-reduced-motion:no-preference){
+.js .h-b{animation:desdobra 1.05s .15s var(--mola) both}
+.js .h-b::after{animation:sombra 1.05s .15s both}
+.js #inicio .rec{animation:imprime 2.5s 1s steps(18) both}
+}
+@keyframes desdobra{from{transform:rotateX(-94deg)}}
+@keyframes sombra{from{opacity:1;background-color:#0008}}
+@keyframes imprime{from{transform:translateY(-103%)}to{transform:none}}
+
+/* novela */
+#novela{background:var(--preto);color:var(--papel)}
+.nv{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(40px,5vw,72px);perspective:1800px;color:var(--preto)}
+.via{padding:clamp(24px,3vw,44px);background:var(--papel);min-height:370px;display:flex;flex-direction:column;gap:12px}
+.via+.via{background:var(--rosa);transform-origin:0 50%;transform:rotateY(calc((1 - var(--p,1))*88deg));position:relative}
+.via+.via::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000,#0000 70%);opacity:calc(.08 + (1 - var(--p,1))*.5);pointer-events:none}
+.via h3{font:italic 400 clamp(28px,2.6vw,38px)/1 "Instrument Serif",serif;margin-bottom:14px}
+.ms{max-width:25em;padding:12px 16px;background:#fff;width:fit-content;font-size:clamp(17px,1.35vw,19px);line-height:1.4}
+.ms.eu{align-self:flex-end;background:var(--preto);color:#fff}
+.via small{align-self:flex-end;font-size:15px}
+
+/* tradutor */
+#tradutor{background:var(--rosa);padding-top:clamp(64px,5vw,76px);overflow:clip}
+.tr-c{display:flex;justify-content:space-between;align-items:end;gap:32px}
+.tr-c .lead{max-width:18em;padding-bottom:8px}
+.termos{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(28px,3vw,44px) 0 clamp(24px,2.6vw,36px)}
+.tm{min-height:50px;padding:0 20px;background:none;border:2px solid var(--preto);font-weight:700;font-stretch:112%;transition:background .2s,color .2s}
+.tm:hover{background:#fff}
+.tm[aria-pressed=true]{background:var(--preto);color:#fff}.tm:focus-visible{outline-color:var(--preto)}
+.mesa{perspective:3400px}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:276px auto;transform-style:preserve-3d;transition:transform .7s var(--mola)}
+.f{padding:clamp(22px,2.6vw,38px);background:#fff;position:relative}
+.f1{display:flex;flex-direction:column;justify-content:space-between}
+.f1 strong,.capa strong{display:block;font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.88;font-size:110px;white-space:nowrap;text-transform:uppercase}
+.f1 p{font-size:16px;line-height:1.35}
+.f2{transform-origin:0 50%;transform-style:preserve-3d;transition:transform .62s cubic-bezier(.5,.05,.2,1);padding:0;background:none}
+.lado{position:absolute;inset:0;padding:clamp(22px,2.6vw,38px);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.frente{background:linear-gradient(90deg,#1616131c,#0000 70px) #fbfaf5;display:flex;align-items:center}
+.frente p{font:400 clamp(27px,2.55vw,37px)/1.08 "Instrument Serif",serif;letter-spacing:-.01em}
+.capa{background:var(--verde);color:var(--papel);transform:rotateY(180deg);display:flex;align-items:center}
+.f3{grid-column:1/-1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(#1616131c,#0000 50px) var(--papel);transform-origin:50% 0;transition:transform .5s cubic-bezier(.3,.1,.2,1);display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:150px;padding:0}
+.f3>*{padding:clamp(20px,2.6vw,38px)}
+.f3 h3{font-weight:900;font-stretch:125%;letter-spacing:-.03em;font-size:clamp(20px,2vw,28px);line-height:1}
+.f3 p{font-size:19px;line-height:1.4}
+.fl.d1 .f3{transform:rotateX(-180deg) translateZ(1px)}
+.fl.d2 .f2{transform:rotateY(-179.9deg)}
+.fl.d2{transform:translate(25%,80px)}
+.fl.ja,.fl.ja *{transition:none!important}
+.js .fonte{display:none}
+.fonte{max-width:60em}.fonte dt{font-weight:800;margin-top:20px}
+
+/* pastas */
+#negocios{background:var(--preto);color:var(--papel)}
+.pastas{margin-top:clamp(40px,5vw,72px);--st:44px}
+.pasta{position:sticky;top:calc(var(--hd) + 10px + var(--i)*var(--st));height:clamp(380px,calc(100svh - var(--hd) - 5*var(--st) + 10px),530px);margin-bottom:6vh;background:var(--c);color:var(--k);display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);grid-template-rows:var(--st) minmax(0,1fr);overflow:clip;box-shadow:0 -2px var(--preto)}
+.pasta:last-child{margin-bottom:9vh}
+.pasta h3{grid-column:1/-1;display:flex;align-items:center;padding:0 clamp(20px,2.6vw,38px);font-weight:800;font-stretch:112%;font-size:17px}
+.pt{padding:clamp(14px,2vw,30px) clamp(20px,2.6vw,38px) clamp(20px,2.6vw,38px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.pt .t b{font-size:clamp(28px,min(3.3vw,6.4vh),48px)}.pt .t i{font-size:clamp(38px,min(5.5vw,9.8vh),82px)}
+.pt>p:last-child{font-size:clamp(17px,1.4vw,20px);line-height:1.4;max-width:25em}
+.ft{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);perspective:1400px;min-height:0}
+.ft.dois{grid-template-columns:1.35fr 1fr}
+.ft>*{min-height:0;min-width:0;overflow:hidden;transform-origin:0 50%;position:relative}
+.ft>:last-child{transform:rotateY(calc((1 - var(--p,1))*86deg))}
+.ft>:last-child::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000a,#0000 60%);opacity:calc(.12 + (1 - var(--p,1))*.88)}
+
+/* razonete */
+#servicos{background:var(--verde);color:var(--papel)}
+.rz{margin-top:clamp(40px,5vw,72px);width:100%;border-collapse:collapse;text-align:left}
+.rz th,.rz td{width:50%;padding:clamp(15px,1.5vw,22px) 0;vertical-align:middle}
+.rz th+td,.rz th+th{padding-left:clamp(24px,3.4vw,52px);border-left:5px solid var(--papel)}
+.rz thead th{font-weight:800;font-stretch:112%;font-size:18px;border-bottom:5px solid var(--papel);padding-top:0}
+.rz tbody th{font:italic 400 clamp(28px,3vw,44px)/1.02 "Instrument Serif",serif;padding-right:24px;letter-spacing:-.015em}
+.rz td{font-weight:600;font-size:clamp(17px,1.6vw,23px);line-height:1.3}
+.rz tbody tr+tr>*{border-top:1px solid #f3f0e44d}
+
+/* monte */
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(40px,8vw,130px);align-items:start}
+fieldset{border:0;padding:0;margin:clamp(28px,3vw,44px) 0 0;min-width:0}
+legend{padding:0;font-weight:800;font-size:19px;margin-bottom:14px}
+.op{display:flex;flex-wrap:wrap;gap:10px}
+.op label{position:relative;display:flex}
+.op input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.op span{display:flex;align-items:center;min-height:52px;padding:0 20px;border:2px solid var(--preto);font-weight:650;transition:background .2s}
+.op label:hover span{background:#fff}
+.op input:checked+span{background:var(--verde);border-color:var(--verde);color:#fff}
+.op input:focus-visible+span{outline:3px solid var(--preto);outline-offset:3px}
+.imp{height:26px;background:var(--preto);margin:0 -14px;position:relative}
+.imp::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:5px;background:#000;box-shadow:0 1px #fff4}
+.mt .sai{margin-top:-8px;margin-bottom:22px}
+.rec blockquote{margin:0;padding:16px 0 4px;font:italic 400 33px/1.05 "Instrument Serif",serif;letter-spacing:-.015em;min-height:125px}
+.rec .lv{font-weight:800;margin:14px 0 2px}
+.rec.nova{animation:imprime 1.25s steps(12) both}
+.mt .bt{display:flex}.mt .bt>span:first-child{flex:1}
+
+/* como */
+#como{background:var(--verm);color:#fff;overflow:clip}
+.lep{display:grid;grid-template-columns:repeat(4,1fr);margin:clamp(44px,5vw,72px) 0 clamp(76px,7.5vw,112px);color:var(--preto)}
+.lep li{background:#fff;padding:clamp(20px,2.2vw,34px);min-height:330px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;transform-origin:0 0}
+.lep li:nth-child(even){background:#e9e5d6}
+.lep b{font-weight:900;font-stretch:125%;font-size:clamp(58px,6.4vw,96px);line-height:.8;letter-spacing:-.05em;color:var(--verm2)}
+.lep h3{font:italic 400 clamp(30px,2.6vw,38px)/1 "Instrument Serif",serif;margin-bottom:10px}
+.lep p{font-size:17px;line-height:1.4}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 17em;gap:40px;align-items:end}
+.pr .t b{font-size:clamp(28px,4.1vw,62px)}.pr .t i{font-size:clamp(56px,8.6vw,130px)}
+.pr>p:last-child{font-size:19px;font-weight:500;padding-bottom:10px}
+
+/* dúvidas */
+.dv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,100px)}
+details{border-bottom:2px solid var(--preto)}details:first-child{border-top:2px solid var(--preto)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px;padding:14px 0;font-weight:750;font-size:clamp(19px,1.7vw,23px);line-height:1.2}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;width:30px;height:30px;overflow:visible}
+summary .m{transform-origin:15px 15px;transform:scaleY(.2);transition:transform .35s var(--mola)}
+[open] summary .m{transform:none}
+details p{padding:0 50px 26px 0;max-width:36em}
+
+/* final */
+#final{background:var(--verde);color:var(--papel);min-height:min(80svh,780px);display:flex;align-items:center;overflow:clip}
+#final .in{width:100%;position:relative;z-index:1}
+#final .t b{font-size:clamp(38px,7.6vw,124px)}#final .t i{font-size:clamp(62px,11vw,180px);line-height:.88}
+#final .bt{margin-top:clamp(32px,4vw,52px);--b:var(--papel);--b-c:var(--preto);--foco:var(--papel)}
+.av{position:absolute;inset:0;pointer-events:none}
+.av svg{position:absolute;width:clamp(190px,27vw,400px);right:4vw;bottom:9%;transform:translate(calc((1 - var(--p,1))*-46vw),calc((1 - var(--p,1))*34vh)) rotate(calc((1 - var(--p,1))*14deg))}
+footer{background:var(--preto);color:var(--papel);padding:34px var(--g);display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:15px}
+footer .logo{font-size:22px}footer p{max-width:48em;text-align:right}
+
+.zap{display:none}
+@media(max-width:1200px){.pr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1060px){nav{gap:20px}}
+@media(max-width:380px){header .logo{font-size:17px;gap:7px}}
+@media(max-width:860px){
+:root{--hd:58px}
+.js .mb{display:flex;align-items:center;min-width:44px;min-height:44px;background:none;border:0;font-weight:700;padding:0}
+.js nav{position:absolute;top:100%;left:0;right:0;background:var(--rosa);flex-direction:column;align-items:stretch;gap:0;padding:10px var(--g) 26px;transform-origin:50% 0;transform:perspective(900px) rotateX(-90deg);visibility:hidden;transition:transform .35s var(--mola),visibility 0s .35s}
+.js nav.on{transform:none;visibility:visible;transition:transform .45s var(--mola)}
+.js nav a:not(.hc){font:italic 400 38px/1 "Instrument Serif",serif;padding:13px 0;border-bottom:1px solid var(--preto)}
+.js nav .hc{margin-top:18px;min-height:56px;justify-content:center}
+html:not(.js) nav{display:none}
+section,#tradutor{padding-block:70px}
+.t b{font-size:clamp(31px,9vw,62px)}.t i{font-size:clamp(46px,13.4vw,92px)}
+.nv{grid-template-columns:1fr;margin-inline:calc(var(--g)*-1 + 10px)}
+.via{min-height:0;padding:28px 20px 30px}.via+.via{transform-origin:50% 0;transform:rotateX(calc((1 - var(--p,1))*-88deg))}
+.via+.via::after{background:linear-gradient(#000,#0000 70%)}
+.tr-c{display:block}.tr-c .lead{margin-top:18px;max-width:none}
+.pasta{--st:46px;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--st) minmax(0,1fr) auto;top:calc(var(--hd) + 8px + var(--i)*10px);height:min(530px,calc(100svh - 130px));min-height:440px;margin-bottom:4vh}
+.ft{order:2}.pt{order:3;padding-top:20px;gap:14px}
+.pt .t b{font-size:clamp(25px,7.2vw,44px)}.pt .t i{font-size:clamp(37px,10.6vw,64px)}
+.mt,.dv,.pr{grid-template-columns:minmax(0,1fr)}
+.mt>div:last-child{max-width:430px;width:100%;margin:auto}
+.lep{grid-template-columns:minmax(0,1fr)}
+.lep li{min-height:0;display:grid;grid-template-columns:74px 1fr;align-items:start;gap:8px;padding:28px 24px}
+.lep li:nth-child(odd){clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,12px 100%)}
+.lep li:nth-child(even){clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 100%,0 100%)}
+.lep b{font-size:64px}.pr .t i{font-size:12vw}
+footer{flex-direction:column;align-items:flex-start}footer p{text-align:left}
+.zap{display:grid;place-items:center;width:44px;height:44px;margin:0 16px 0 auto;background:var(--verde);color:#fff;position:relative}.zap svg{width:25px;height:25px}.zap:focus-visible{outline-color:var(--preto)}
+}
+@media(max-width:700px){
+.h-a{padding-top:26px;padding-bottom:12px}
+.h-a b{font-size:14.9vw;line-height:.86}.h-a .q{display:inline}
+.h-g{grid-template-columns:minmax(0,1fr);gap:30px}
+.h-b .ti{font-size:19.6vw;line-height:.84}
+.h-g .bt{display:flex}.h-g .bt>span:first-child{flex:1}
+.fl{grid-template-columns:minmax(0,1fr);grid-template-rows:200px 236px auto}
+.f2{transform-origin:50% 0}
+.f1{z-index:0}
+.fl.d2 .f2{transform:rotateX(179.9deg)}
+.capa{transform:rotateX(180deg)}
+.fl.d2{transform:translateY(130px)}
+.frente{background:linear-gradient(#1616131c,#0000 50px) #fbfaf5}
+.frente p{font-size:clamp(24px,6.9vw,30px)}
+.f3{grid-template-columns:minmax(0,1fr);min-height:196px;align-content:start}.f3 p{padding-top:0;font-size:17px}.f3 h3{padding-bottom:12px}
+.tm{padding:0 14px;font-size:16px;font-stretch:100%}.termos{gap:8px}
+.rz th,.rz thead th:first-child{width:43%}.rz tbody th{font-size:26px;padding-right:12px}.rz th+td,.rz th+th{padding-left:16px;border-left-width:4px}
+.rz thead th{border-bottom-width:4px}
+.op span{padding:0 15px;font-size:17px}
+#final{align-items:flex-start;min-height:660px}
+.av svg{width:210px;bottom:34px;right:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="w" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M3 21l1.4-4.700A9 9 0 1 1 7.800 19.700z"/><path fill="currentColor" d="M9.100 7.200c-.3-.6-.9-.6-1.300-.2-.8.8-1 1.900-.5 3.200 1 2.700 3.300 5 6.200 6 1.300.4 2.500.1 3.200-.8.300-.5.300-1.100-.2-1.400l-1.700-.9c-.4-.2-.8-.1-1.100.2l-.6.8c-1.600-.7-2.800-1.800-3.500-3.400l.7-.7c.3-.3.300-.6.200-1z"/></symbol>
+<symbol id="lg" viewBox="0 0 28 30"><path fill="#0F5B43" d="M0 1l14 5v24L0 25z"/><path fill="#F4B9C6" d="M28 1L14 6v24l14-5z"/></symbol>
+<symbol id="lp" viewBox="0 0 28 30"><path fill="#F3F0E4" d="M0 1l14 5v24L0 25z"/><path fill="#F4B9C6" d="M28 1L14 6v24l14-5z"/></symbol></svg>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<aside id="concept" aria-label="Aviso"><span>Projeto conceitual · feito pela Nex</span><button type="button" aria-label="Fechar aviso">×</button></aside>
+<header>
+<a class="logo" href="#inicio" aria-label="Partida Dobrada, início"><svg aria-hidden="true"><use href="#lg"/></svg><span><b>partida</b><i>dobrada</i></span></a>
+<a class="zap" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex%21%20Vi%20o%20site%20conceito%20Partida%20Dobrada%20Contabilidade%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="fixo-celular"><svg aria-hidden="true"><use href="#w"/></svg><span class="sr">Tirar uma dúvida (abre o WhatsApp em nova aba)</span></a>
+<button class="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav id="menu" aria-label="Principal"><a href="#tradutor">Tradutor</a><a href="#servicos">O que fazemos</a><a href="#como">Como começa</a><a href="#duvidas">Dúvidas</a><a class="hc" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex%21%20Vi%20o%20site%20conceito%20Partida%20Dobrada%20Contabilidade%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="menu">Tirar uma dúvida<span class="sr"> (abre o WhatsApp em nova aba)</span></a></nav>
+</header>
+<main id="conteudo">
+
+<section id="inicio">
+<h1 class="sr">Contabilidade em português claro</h1>
+<div class="h-a" aria-hidden="true"><b>CONTABI<span class="q">-<br></span>LIDADE</b></div>
+<div class="h-b"><div class="h-g">
+<div><span class="ti" aria-hidden="true">em português claro.</span>
+<p class="lead">Para dono de loja, café, clínica ou serviço que quer entender a guia antes de pagar.</p>
+<a class="bt" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex%21%20Vi%20o%20site%20conceito%20Partida%20Dobrada%20Contabilidade%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="hero"><span>Tirar uma dúvida agora</span><span class="aba"><svg aria-hidden="true"><use href="#w"/></svg></span><span class="sr"> (abre o WhatsApp em nova aba)</span></a></div>
+<div class="sai"><div class="rec"><p class="cab">Seu mês com o contador</p><ul>
+<li><span>Guia que ninguém explicou</span><span>1</span></li>
+<li><span>Mensagem sem resposta</span><span>4</span></li>
+<li><span>“Vence hoje”</span><span>2</span></li>
+<li><span>Sigla misteriosa</span><span>7</span></li>
+<li><span>Guia paga no susto</span><span>1</span></li>
+<li><span>Boleto do honorário, pontual</span><span>1</span></li>
+<li><span>Ligação só para dizer oi</span><span>0</span></li></ul>
+<p class="tot"><span>R$ sossego:</span><em>pendente</em></p></div></div>
+</div></div>
+</section>
+
+<section id="novela"><div class="in">
+<h2 class="t"><b>Todo mês,</b><i>a mesma novela.</i></h2>
+<div class="nv" data-p=".92 .5">
+<div class="via"><h3>Como costuma chegar</h3><p class="ms">Segue guia em anexo. Vence hoje.</p><p class="ms eu">Hoje? Mas isso é do quê?</p><small>Visualizado às 17h58</small></div>
+<div class="via"><h3>Como chega daqui</h3><p class="ms">Esta é a guia do Simples de novembro. Vence dia 20, daqui a oito dias. Ela junta os impostos do que você vendeu no mês.</p><p class="ms eu">Entendi. E por que subiu?</p><p class="ms">Porque novembro vendeu mais que outubro. Quer ver a conta?</p></div>
+</div></div></section>
+
+<section id="tradutor"><div class="in">
+<div class="tr-c"><h2 class="t"><b>Tradutor de</b><i>contadorês</i></h2><p class="lead">Toque na palavra que você sempre fingiu que entendeu.</p></div>
+<div class="termos" role="group" aria-label="Termos"></div>
+<div class="mesa" hidden><div class="fl ja d1 d2" aria-live="polite">
+<div class="f f1"><strong></strong><p></p></div>
+<div class="f f2"><div class="lado frente"><p></p></div><div class="lado capa" aria-hidden="true"><strong></strong></div></div>
+<div class="f f3"><h3>Na vida real</h3><p></p></div>
+</div></div>
+<dl class="fonte">
+<dt data-o="Documento de Arrecadação do Simples Nacional">DAS</dt><dd>É a guia que junta vários impostos de quem está no Simples em um pagamento só.</dd><dd>No MEI, o valor mensal é fixo. Nas outras empresas do Simples, ele acompanha o que você faturou.</dd>
+<dt data-o="Remuneração do sócio que trabalha na empresa">Pró-labore</dt><dd>É o pagamento pelo seu trabalho na própria empresa. Lucro é outra conversa.</dd><dd>Passar o mercado de casa no cartão da loja não é pró-labore. É mistura, e ela bagunça a conta dos dois lados.</dd>
+<dt data-o="Relação entre folha de salários e receita bruta">Fator R</dt><dd>É a folha de 12 meses dividida pelo faturamento de 12 meses. Para alguns serviços, decide a tabela do Simples.</dd><dd>Muita clínica e consultoria precisa olhar isso todo mês. Quem só vende mercadoria pode esquecer que existe.</dd>
+<dt data-o="Demonstração do Resultado do Exercício">DRE</dt><dd>É a história do período: quanto vendeu, quanto custou vender, quanto custou abrir a porta e o que sobrou.</dd><dd>Vendeu bem e não sobrou? A DRE ajuda a ver se o aperto está no preço, no custo ou na despesa.</dd>
+<dt data-o="Classificação Nacional de Atividades Econômicas">CNAE</dt><dd>É o código que conta ao governo o que a sua empresa faz. Mexe com imposto, licença e entrada no Simples.</dd><dd>O café vai começar a dar curso de barista? Avise antes. Talvez precise incluir outro código.</dd>
+<dt data-o="Critério de reconhecimento pelo recebimento">Regime de caixa</dt><dd>A venda só entra na conta do imposto quando o dinheiro entra na empresa.</dd><dd>Vendeu em três parcelas? Cada uma conta quando for recebida. No regime de competência, a venda inteira conta no mês em que aconteceu.</dd>
+</dl>
+</div></section>
+
+<section id="negocios"><div class="in">
+<h2 class="t"><b>Cada balcão</b><i>tem o seu aperto.</i></h2>
+<div class="pastas">
+<article class="pasta" style="--i:0;--c:var(--verm);--k:#fff" data-p=".75 .5"><h3>Loja</h3><div class="pt"><p class="t"><b>Vendeu bem.</b><i>E o dinheiro, cadê?</i></p><p>Estoque, maquininha e nota fiscal na mesma conversa, para você ver o que vendeu e o que sobrou.</p></div><div class="ft dois"><div><img src="img/loja-roupas.webp" width="1200" height="800" loading="lazy" alt="Loja de roupas com araras, prateleiras e luminárias brancas"></div><div><img src="img/balcao-loja.webp" width="1000" height="668" loading="lazy" style="object-position:12% 50%" alt="Atendimento no balcão de uma loja clara"></div></div></article>
+<article class="pasta" style="--i:1;--c:var(--papel);--k:var(--preto)" data-p=".75 .5"><h3>Café e restaurante</h3><div class="pt"><p class="t"><b>Casa cheia.</b><i>Caixa, nem tanto.</i></p><p>Fornecedor, equipe, taxa do aplicativo: mostramos por onde o dinheiro sai enquanto ainda dá tempo de mexer.</p></div><div class="ft dois"><div><img src="img/cafe-salao.webp" width="1200" height="823" loading="lazy" alt="Salão de um café com cadeiras brancas e uma planta alta"></div><div><img src="img/cafe-xicaras.webp" width="900" height="1350" loading="lazy" style="object-position:50% 80%" alt="Três xícaras de café com desenho no leite"></div></div></article>
+<article class="pasta" style="--i:2;--c:var(--verde);--k:var(--papel)" data-p=".75 .5"><h3>Clínica e salão</h3><div class="pt"><p class="t"><b>Agenda em dia.</b><i>Nota, atrasada.</i></p><p>Nota de serviço, repasse para quem atende com você e Fator R acompanhado todo mês, quando ele se aplica.</p></div><div class="ft"><div><img src="img/recepcao-pagamento.webp" width="1500" height="1000" loading="lazy" style="object-position:70% 40%" alt="Cliente paga com cartão na recepção de um salão"></div></div></article>
+<article class="pasta" style="--i:3;--c:var(--rosa);--k:var(--preto)" data-p=".75 .5"><h3>Prestador de serviço</h3><div class="pt"><p class="t"><b>Você é a firma.</b><i>O bolso é outro.</i></p><p>Pró-labore, lucro e conta separada, para o aluguel de casa parar de sair do CNPJ.</p></div><div class="ft"><div><img src="img/mesa-trabalho.webp" width="1400" height="933" loading="lazy" alt="Mesa de madeira com notebook entreaberto e cadeira branca"></div></div></article>
+<article class="pasta" style="--i:4;--c:#fff;--k:var(--preto)" data-p=".75 .5"><h3>Quem ainda vai abrir</h3><div class="pt"><p class="t"><b>Falta a placa.</b><i>E o CNPJ.</i></p><p>Atividade, tipo de empresa e licenças decididos antes de assinar o aluguel do ponto.</p></div><div class="ft"><div><img src="img/rua-comercio.webp" width="1400" height="933" loading="lazy" style="object-position:60% 60%" alt="Rua de pedra com mesas na calçada e lousa de cafeteria"></div></div></article>
+</div></div></section>
+
+<section id="servicos"><div class="in">
+<h2 class="t"><b>Você manda.</b><i>A gente devolve.</i></h2>
+<table class="rz"><thead><tr><th scope="col">Sai daí</th><th scope="col">Volta daqui</th></tr></thead><tbody>
+<tr><th scope="row">Notas e extratos</th><td>Impostos calculados e guias com legenda</td></tr>
+<tr><th scope="row">“Contratei alguém”</th><td>Registro, folha, férias e prazos em ordem</td></tr>
+<tr><th scope="row">“Quero abrir”</th><td>CNPJ, atividade certa e licenças encaminhadas</td></tr>
+<tr><th scope="row">Carta da Receita</th><td>O que ela diz, o que fazer e até quando</td></tr>
+<tr><th scope="row">“Sobrou quanto?”</th><td>Uma página por mês com o resultado explicado</td></tr>
+</tbody></table></div></section>
+
+<section id="monte"><div class="in mt">
+<div><h2 class="t"><b>Monte sua</b><i>conversa.</i></h2>
+<fieldset><legend>Qual é o negócio?</legend><div class="op">
+<label><input type="radio" name="n" value="uma loja" checked><span>Loja</span></label><label><input type="radio" name="n" value="um café"><span>Café</span></label><label><input type="radio" name="n" value="um restaurante"><span>Restaurante</span></label><label><input type="radio" name="n" value="uma clínica"><span>Clínica</span></label><label><input type="radio" name="n" value="um salão"><span>Salão</span></label><label><input type="radio" name="n" value="uma empresa de serviços"><span>Serviços</span></label></div></fieldset>
+<fieldset><legend>E o momento?</legend><div class="op">
+<label><input type="radio" name="m" value="abrir"><span>Abrir empresa</span></label><label><input type="radio" name="m" value="trocar" checked><span>Trocar de contador</span></label><label><input type="radio" name="m" value="regularizar"><span>Regularizar</span></label><label><input type="radio" name="m" value="entender"><span>Entender os números</span></label></div></fieldset></div>
+<div><div class="imp" aria-hidden="true"></div>
+<div class="sai" aria-live="polite"><div class="rec" id="rec"><p class="cab">Sua primeira mensagem</p><blockquote id="msg">Tenho uma loja e quero trocar de contador.</blockquote>
+<p class="lv">Se tiver à mão, traga</p><div id="lev"><p class="ln">Contrato com o contador atual</p><p class="ln">Última guia que você pagou</p></div>
+<p class="tot" style="border-top:0"><span>R$ sossego:</span><em style="color:var(--verde)">em conversa</em></p></div></div>
+<a class="bt" id="env" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex%21%20Vi%20o%20site%20conceito%20Partida%20Dobrada%20Contabilidade%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio.%20No%20meu%20site%2C%20o%20pedido%20do%20cliente%20chegaria%20assim%3A%20%E2%80%9CTenho%20uma%20loja%20e%20quero%20trocar%20de%20contador.%E2%80%9D" target="_blank" rel="noopener" data-nex-label="monte-conversa" style="--b:var(--verde)"><span>Enviar pelo WhatsApp</span><span class="aba"><svg aria-hidden="true"><use href="#w"/></svg></span><span class="sr"> (abre o WhatsApp em nova aba)</span></a></div>
+</div></section>
+
+<section id="como"><div class="in">
+<h2 class="t"><b>Quatro dobras</b><i>até o primeiro mês.</i></h2>
+<ol class="lep">
+<li><b aria-hidden="true">1</b><div><h3>Você chama</h3><p>Mande a dúvida ou a foto da guia, do jeito que vier.</p></div></li>
+<li><b aria-hidden="true">2</b><div><h3>A gente olha</h3><p>Dizemos o que está em ordem, o que falta e o que não é urgente.</p></div></li>
+<li><b aria-hidden="true">3</b><div><h3>Tudo escrito</h3><p>O que entra, o que fica de fora e quanto custa, antes de assinar.</p></div></li>
+<li><b aria-hidden="true">4</b><div><h3>A mudança</h3><p>Combinamos a entrega dos documentos com o contador atual.</p></div></li>
+</ol>
+<div class="pr"><h2 class="t"><b>Pagar menos imposto a gente não promete.</b><i>Mostrar a conta, sim.</i></h2><p>Toda guia sai com legenda, prazo e o cálculo que levou ao valor.</p></div>
+</div></section>
+
+<section id="duvidas"><div class="in dv">
+<h2 class="t"><b>Pode</b><i>perguntar.</i></h2>
+<div>
+<details open><summary>Trocar de contador dá trabalho?<svg aria-hidden="true" viewBox="0 0 30 30"><path fill="#0F5B43" d="M2 4h26v10H2z"/><path class="m" fill="#D6402B" d="M2 15h26v11H2z"/></svg></summary><p>Menos do que parece. Você avisa o atual e confere o prazo no contrato. Nós combinamos com ele a entrega dos documentos e a data da virada.</p></details>
+<details><summary>Tenho guia atrasada. Posso chamar?<svg aria-hidden="true" viewBox="0 0 30 30"><path fill="#0F5B43" d="M2 4h26v10H2z"/><path class="m" fill="#D6402B" d="M2 15h26v11H2z"/></svg></summary><p>Pode. Primeiro levantamos o que está em aberto. Depois mostramos os caminhos, como pagar ou parcelar quando a regra permitir.</p></details>
+<details><summary>Sou MEI. Preciso de contador?<svg aria-hidden="true" viewBox="0 0 30 30"><path fill="#0F5B43" d="M2 4h26v10H2z"/><path class="m" fill="#D6402B" d="M2 15h26v11H2z"/></svg></summary><p>Para a rotina do MEI, em geral não é obrigatório. Costuma valer a conversa quando você vai contratar ou está perto do limite de faturamento.</p></details>
+<details><summary>Quanto custa por mês?<svg aria-hidden="true" viewBox="0 0 30 30"><path fill="#0F5B43" d="M2 4h26v10H2z"/><path class="m" fill="#D6402B" d="M2 15h26v11H2z"/></svg></summary><p>Depende do regime, do volume de notas e de quantas pessoas estão na folha. Você recebe o valor por escrito antes de decidir.</p></details>
+</div></div></section>
+
+<section id="final" data-p="1 .8">
+<div class="av" aria-hidden="true"><svg viewBox="0 0 400 300"><path fill="#fff" d="M396 8L4 128l116 42z"/><path fill="#F4B9C6" d="M396 8L120 170l14 112z"/><path fill="#c98a99" d="M134 282l52-87-32-12z"/><path fill="#F3F0E4" d="M396 8L154 183l128 46z"/><g stroke="#161613" stroke-width="3" opacity=".55"><path d="M70 127l92-28M104 138l112-44M190 177l70 25M212 162l62 22M236 145l52 18"/></g></svg></div>
+<div class="in"><h2 class="t"><b>Traga a guia.</b><i>A gente traduz.</i></h2>
+<a class="bt" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex%21%20Vi%20o%20site%20conceito%20Partida%20Dobrada%20Contabilidade%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="final"><span>Mandar minha dúvida</span><span class="aba"><svg aria-hidden="true"><use href="#w"/></svg></span><span class="sr"> (abre o WhatsApp em nova aba)</span></a></div></section>
+</main>
+<footer><a class="logo" href="#inicio" aria-label="Partida Dobrada, voltar ao início"><svg aria-hidden="true"><use href="#lp"/></svg><span><b>partida</b><i>dobrada</i></span></a><p>Projeto conceitual criado pela Nex. Partida Dobrada Contabilidade é uma marca fictícia.</p></footer>
+<script>
+(()=>{
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const espera=t=>new Promise(r=>setTimeout(r,t));
+
+$('#concept button').onclick=()=>{$('#concept').hidden=true;$('header .logo').focus({preventScroll:true})};
+
+// menu
+const mb=$('.mb'),nav=$('nav'),mq=matchMedia('(max-width:860px)');
+const menu=a=>{nav.classList.toggle('on',a);nav.inert=mq.matches&&!a;mb.setAttribute('aria-expanded',a);mb.textContent=a?'Fechar':'Menu'};
+menu(false);mq.addEventListener('change',()=>menu(false));
+mb.onclick=()=>menu(!nav.classList.contains('on'));
+nav.addEventListener('click',e=>e.target.closest('a')&&menu(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('on')){menu(false);mb.focus()}});
+document.addEventListener('click',e=>{if(nav.classList.contains('on')&&!e.target.closest('header'))menu(false)});
+
+// rolagem
+const els=$$('[data-p]').map(e=>[e,...e.dataset.p.split(' ').map(Number)]),lep=$('.lep'),pn=$$('li',lep),hero=$('#inicio'),ha=$('.h-a');
+const lim=x=>Math.max(0,Math.min(1,x));
+let marcado=0;
+function quadro(){marcado=0;const h=innerHeight;
+ if(!calmo){const ps=els.map(([e,a,b])=>lim((h*a-e.getBoundingClientRect().top)/(h*b)).toFixed(3)),s=lim(scrollY/hero.offsetHeight).toFixed(3);
+  els.forEach(([e],i)=>e.style.setProperty('--p',ps[i]));ha.style.setProperty('--s',s)}
+ if(innerWidth>860){const p=calmo?1:lim((h*.95-lep.getBoundingClientRect().top)/(h*.55)),c=.42+.58*p,a=(2.2+20*(1-p))*Math.PI/180,w=lep.offsetWidth/4,d=w*c*Math.tan(a);
+  pn.forEach((l,i)=>l.style.transform=`translate(${-i*w*(1-c)-i*.5}px,${i%2?d:0}px) skewY(${i%2?-a:a}rad) scaleX(${c})`)}
+ else pn.forEach(l=>l.style.transform='')}
+const pede=()=>{marcado||(marcado=requestAnimationFrame(quadro))};
+addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);quadro();
+
+// tradutor
+const dados=$$('.fonte dt').map(d=>({t:d.textContent,o:d.dataset.o,e:d.nextElementSibling.textContent,v:d.nextElementSibling.nextElementSibling.textContent}));
+const fl=$('.fl'),f1=$('.f1 strong'),cp=$('.capa strong');let vez=0,atual=-1;
+$('.mesa').hidden=false;
+function cabe(el,t){const reg=/Regime|labore/.test(t),gr=innerWidth>700;el.innerHTML=t.replace('Regime de ','Regime<br>de ').replace('Pró-','Pró-<br>');
+ const av=$('.f1').clientWidth-2*parseFloat(getComputedStyle($('.f1')).paddingLeft);
+ el.style.fontSize='100px';el.style.width='max-content';const w=el.offsetWidth;el.style.width='';
+ el.style.fontSize=Math.min(gr?(reg?88:176):(reg?58:104),97*av/w)+'px'}
+function enche(i){const d=dados[i];cabe(f1,d.t);$('.f1 p').textContent=d.o;$('.frente p').textContent=d.e;$('.f3 p').textContent=d.v}
+async function abre(i,auto){const n=++vez;atual=i;bts.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ if(!auto&&window.NexMetrics)NexMetrics.track('simulador_uso',{ferramenta:'tradutor',termo:dados[i].t});
+ if(calmo){enche(i);fl.classList.remove('d1','d2');return}
+ fl.classList.remove('ja');cabe(cp,dados[i].t+'?');
+ if(!fl.classList.contains('d2')){fl.classList.add('d1');await espera(330);if(n!==vez)return;fl.classList.add('d2')}
+ if(!auto){await espera(640);if(n!==vez)return}
+ enche(i);await espera(auto?700:260);if(n!==vez)return;
+ fl.classList.remove('d2');await espera(560);if(n!==vez)return;fl.classList.remove('d1')}
+const bts=dados.map((d,i)=>{const b=document.createElement('button');b.type='button';b.className='tm';b.textContent=d.t;b.setAttribute('aria-pressed','false');b.onclick=()=>{if(i!==atual)abre(i)};$('.termos').append(b);return b});
+const prep=()=>{const i=Math.max(0,atual);enche(i);cabe(cp,dados[i].t+'?')};prep();
+document.fonts&&document.fonts.ready.then(prep);let lg=innerWidth;addEventListener('resize',()=>{if(lg!==innerWidth){lg=innerWidth;prep()}});
+if(calmo)abre(0,1);else new IntersectionObserver((v,o)=>{if(v[0].isIntersecting){o.disconnect();if(atual<0)abre(0,1)}},{threshold:.45}).observe($('.mesa'));
+
+// monte sua conversa
+const leva={abrir:['O que você vai vender ou atender','Cidade e endereço, se já tiver'],trocar:['Contrato com o contador atual','Última guia que você pagou'],regularizar:['Cartas e avisos que recebeu','Guias em aberto, mesmo amassadas'],entender:['Faturamento dos últimos meses','A pergunta que não sai da cabeça']};
+const fim={trocar:'quero trocar de contador.',regularizar:'preciso regularizar a situação.',entender:'quero entender os meus números.'};
+const base='Olá, Nex! Vi o site conceito Partida Dobrada Contabilidade e quero um site assim para o meu negócio.',rec=$('#rec');
+function monta(ev){const n=$('[name=n]:checked').value,m=$('[name=m]:checked').value,t=m==='abrir'?`Quero abrir ${n} e não sei por onde começar.`:`Tenho ${n} e ${fim[m]}`;
+ $('#msg').textContent=t;$('#lev').innerHTML=leva[m].map(x=>`<p class="ln">${x}</p>`).join('');
+ $('#env').href='https://wa.me/5561984505016?text='+encodeURIComponent(base+` No meu site, o pedido do cliente chegaria assim: “${t}”`);
+ if(ev){rec.classList.remove('nova');void rec.offsetWidth;rec.classList.add('nova');window.NexMetrics&&NexMetrics.track('simulador_uso',{ferramenta:'conversa',negocio:n,momento:m})}}
+$$('#monte input').forEach(i=>i.addEventListener('change',monta));monta();
+
+})();
+</script>
+<script>window.NEX_METRICS={site:'partida-dobrada',gtm:'',ga4:'',metaPixel:'',links:[]};</script><script src="nex-metrics.js" data-nex-metrics defer></script>
+</body>
+</html>
